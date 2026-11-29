@@ -148,7 +148,7 @@ const WHERE=[['Staten Island',1.28,'#3E9AB5','+1.3'],['Queens',0.41,'#3E9AB5','+
 const WHEN=[['Overnight',0.84,'#3E9AB5','+0.8'],['Night',0.74,'#3E9AB5','+0.7'],['Morning rush',0.53,'#3E9AB5','+0.5'],['Evening rush',0.39,'#3E9AB5','+0.4']];
 const all=Object.values(W).flat().sort((a,b)=>a-b);
 const shade=v=>v>=7?['#2E7F97','#fff']:v>=5.5?['#5FAEC4','#10262e']:v>=5?['#9CCBD9','#10262e']:v>=4.5?['#CFE5EB','#10262e']:['#EEF5F7','#10262e'];
-const f1=v=>v.toFixed(1);
+const f1=v=>(Math.round((v+1e-9)*10)/10).toFixed(1);
 let st={b:0,t:0,g:0};
 try{const s=JSON.parse(localStorage.getItem('nycwait')||'null');if(s&&s.b>=0&&s.b<5&&s.t>=0&&s.t<5)st={b:s.b,t:s.t,g:s.g>=0&&s.g<4?s.g:0}}catch(e){}
 const $=id=>document.getElementById(id);
