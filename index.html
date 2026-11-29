@@ -7,75 +7,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly, plain, like a transit app talking to a rider
-   IDEA: a pickup-estimate ticket — pick where and when, get your wait
-   PICTURE: the live estimate, huge, with a wait bar against Manhattan
-   COLOUR and TYPE: navy #2B2F45 field, teal #3E9AB5, lavender #A9A6D6 accent; Inter throughout
-   LAYOUT: navy hero band with picker + ticket, then clickable grid, then the daily gap, then caveats */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171a28);--ink:light-dark(#2B2F45,#E8F1F4);--soft:light-dark(#F3F8FA,#22263a);--mute:light-dark(#4A5259,#B4BEC3);--line:light-dark(#CFE5EB,#343a55);--navy:#2B2F45;--teal:#3E9AB5;--ice:#CFE5EB;--lav:#A9A6D6;--grey:#8A979C}
+/* VOICE: plain, editorial, like a newspaper graphics box
+   IDEA: a simple lookup — pick where and when, read the number
+   PICTURE: one big number beside the pickers
+   COLOUR and TYPE: white and ink, one teal accent; teal scale only for the data
+   LAYOUT: thin rules between sections, no cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171f);--ink:light-dark(#1f2230,#ECEFF1);--mute:light-dark(#5f676d,#A7B0B5);--line:light-dark(#E3E7E9,#2E323d);--acc:#3E9AB5;--accbg:light-dark(#EAF3F6,#1f2b31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:Inter,sans-serif}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--navy);color:#fff}
-.hero p.lede{color:var(--ice);max-width:62ch;margin:14px 0 0;font-size:17px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:stretch}
-.lab{font-size:15px;font-weight:600;color:var(--ice);margin:0 0 10px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.pill{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #4c5373;background:transparent;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-align:left}
-.pill small{display:block;font-weight:400;font-size:13px;color:var(--ice)}
-.pill[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--navy)}
-.pill[aria-pressed=true] small{color:var(--navy)}
-.pill:focus-visible,.cell:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
-.ticket{background:#fff;color:var(--navy);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.tk-top{font-size:15px;font-weight:600;color:#4A5259}
-.big{font-size:clamp(72px,11vw,120px);font-weight:700;line-height:.95;letter-spacing:-.02em}
-.big span{font-size:.3em;letter-spacing:0;margin-left:6px}
-.verdict{font-size:19px;font-weight:600}
-.cmp{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:8px 12px;align-items:center;font-size:15px}
-.cmp .tr{height:22px;background:#EEF4F6;border-radius:6px;overflow:hidden}
-.cmp .fl{height:100%;border-radius:6px;transition:width .35s ease}
-.cmp .v{text-align:right;font-weight:700;white-space:nowrap}
-.tip{background:var(--ice);border-radius:14px;padding:14px 16px;font-size:16px}
-.grid{display:grid;grid-template-columns:8.5em repeat(5,minmax(0,1fr));gap:6px;margin-top:22px}
-.gh{text-align:center;font-size:14px;font-weight:700;line-height:1.25;padding-bottom:4px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h3{font-size:17px;margin:0 0 2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+.band:first-of-type{border-top:0}
+.wrap{max-width:1080px;margin:0 auto}
+.sub{color:var(--mute);margin:0}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:32px;align-items:start}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.pill{min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.pill small{display:block;font-size:12.5px;color:var(--mute)}
+.pill:hover{border-color:var(--mute)}
+.pill[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pill[aria-pressed=true] small{color:var(--bg);opacity:.8}
+.pill:focus-visible,.cell:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ticket{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:12px}
+.tk-top{font-size:14px;font-weight:600;color:var(--mute)}
+.big{font-size:clamp(64px,10vw,104px);font-weight:700;line-height:.95;letter-spacing:-.03em}
+.big span{font-size:.28em;letter-spacing:0;margin-left:6px;font-weight:500;color:var(--mute)}
+.verdict{font-size:18px;font-weight:600}
+.cmp{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.2em;gap:8px 12px;align-items:center;font-size:14.5px;margin-top:4px}
+.tr{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.fl{height:100%;border-radius:2px;transition:width .3s ease}
+.v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip{font-size:16px;color:var(--ink);padding-top:12px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:8.5em repeat(5,minmax(0,1fr));gap:4px;margin-top:20px}
+.gh{text-align:center;font-size:13.5px;font-weight:600;line-height:1.25;padding-bottom:6px}
 .gh small{display:block;font-weight:400;color:var(--mute)}
-.rl{display:flex;align-items:center;font-weight:600;font-size:15px}
-.cell{min-height:54px;border-radius:10px;border:0;font:700 clamp(17px,2.2vw,24px) Inter,sans-serif;cursor:pointer}
-.cell[aria-pressed=true]{outline:3px solid var(--lav);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:14px}
-.legend i{width:34px;height:16px;border-radius:4px;display:inline-block}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
-.card{background:var(--soft);border-radius:20px;padding:24px 26px}
-.card h3{margin:0 0 4px;font-size:20px}
-.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
-.hb{display:grid;grid-template-columns:8em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
-.hb .tr{height:22px}.hb .fl{height:100%;border-radius:6px}
-.hb .v{font-weight:700;text-align:right;white-space:nowrap}
-.div{display:grid;grid-template-columns:8em minmax(0,1fr) 4.6em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
-.axis{position:relative;height:26px;background:linear-gradient(var(--grey),var(--grey)) 50% 0/2px 100% no-repeat}
-.axis b{position:absolute;top:2px;height:22px;border-radius:5px;transition:all .35s ease}
-.div .v{font-weight:700;text-align:right;white-space:nowrap}
+.rl{display:flex;align-items:center;font-weight:500;font-size:15px}
+.cell{min-height:50px;border-radius:3px;border:0;font:600 clamp(16px,2vw,20px) Inter,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--mute);margin-top:12px}
+.legend i{width:28px;height:12px;border-radius:2px;display:inline-block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin-top:20px}
+.two p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.hb,.div{display:grid;grid-template-columns:8em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.axis{position:relative;height:14px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}
+.axis b{position:absolute;top:2px;height:10px;border-radius:2px;transition:all .3s ease}
 .note{font-size:14px;color:var(--mute);margin-top:10px}
-.keep{border:2px solid var(--grey);border-radius:16px;padding:20px 24px;font-size:17px;max-width:900px}
-.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:24px}
-.do .card.dark{background:var(--navy);color:#fff}
-.do .card.dark p{color:#E8F1F4}
-.do .card p{color:var(--ink);font-size:17px;margin:0}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.gapbox{max-width:720px}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin:16px 0 24px}
+.do p{margin:0;font-size:16.5px}
+.keep{font-size:15px;color:var(--mute);max-width:760px;margin:0}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media(max-width:820px){.hgrid,.two,.do{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:5.2em repeat(5,minmax(0,1fr));gap:4px}.gh small{display:none}.rl{font-size:13px}.cell{min-height:46px;font-size:15px}.hb,.div{grid-template-columns:6.5em minmax(0,1fr) 3.8em}}
-@media(prefers-reduced-motion:reduce){.cmp .fl,.axis b{transition:none}}
+@media(max-width:820px){.hgrid,.two,.do{grid-template-columns:minmax(0,1fr)}.ticket{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}}
+@media(max-width:600px){.grid{grid-template-columns:5.2em repeat(5,minmax(0,1fr));gap:3px}.gh small{display:none}.rl{font-size:13px}.cell{min-height:44px;font-size:14px}.hb,.div{grid-template-columns:6.5em minmax(0,1fr) 3.8em}}
+@media(prefers-reduced-motion:reduce){.fl,.axis b{transition:none}}
 </style>
 </head>
 <body>
 
-<section class="band hero">
+<section class="band">
 <div class="wrap">
 <h1>How long will you wait for an Uber or Lyft in NYC?</h1>
 <p class="lede">Pick where you are and when you call. Estimates are the real averages from 19.8 million ride-hail trips in October 2024 — the time from tapping “request” to getting picked up.</p>
@@ -88,7 +83,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </div>
 <div class="ticket" aria-live="polite">
 <div class="tk-top" id="tk-top">Staten Island · Overnight</div>
-<div class="big num" id="tk-min">7.7<span>min</span></div>
+<div class="big" id="tk-min">7.7<span>min</span></div>
 <div class="verdict" id="tk-verdict"></div>
 <div class="cmp" id="tk-cmp"></div>
 <div class="tip" id="tk-tip"></div>
@@ -100,19 +95,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band">
 <div class="wrap">
 <h2>Every borough, every time of day</h2>
-<p style="margin:0;color:var(--mute)">Average wait in minutes. Darker means longer. Tap any square to see it above.</p>
+<p class="sub">Average wait in minutes. Darker means longer. Tap any square to see it above.</p>
 <div class="grid" id="grid"></div>
-<div class="legend"><span>Shorter</span><i style="background:#F3F8FA;border:1px solid #CFE5EB"></i><i style="background:#CFE5EB"></i><i style="background:#9CCBD9"></i><i style="background:#3E9AB5"></i><i style="background:#2B2F45"></i><span>Longer wait</span></div>
+<div class="legend"><span>Shorter</span><i style="background:#EEF5F7"></i><i style="background:#CFE5EB"></i><i style="background:#9CCBD9"></i><i style="background:#5FAEC4"></i><i style="background:#2E7F97"></i><span>Longer wait</span></div>
 </div>
 </section>
 
-<section class="band" style="background:var(--soft);padding-top:clamp(28px,4vw,56px)">
+<section class="band">
 <div class="wrap">
 <h2>What makes the wait longer?</h2>
-<p style="margin:0;color:var(--mute)">Two things matter: <b style="color:var(--ink)">where</b> you are and <b style="color:var(--ink)">when</b> you call.</p>
+<p class="sub">Two things matter: where you are and when you call.</p>
 <div class="two">
-<div class="card" style="background:var(--bg)"><h3>Where: outside Manhattan ↑</h3><p>Extra minutes compared with Manhattan, at the same time of day</p><div id="where"></div></div>
-<div class="card" style="background:var(--bg)"><h3>When: late hours ↑</h3><p>Extra minutes compared with midday, in the same borough</p><div id="when"></div></div>
+<div><h3>Where: outside Manhattan is slower</h3><p>Extra minutes compared with Manhattan, at the same time of day</p><div id="where"></div></div>
+<div><h3>When: late hours are slower</h3><p>Extra minutes compared with midday, in the same borough</p><div id="when"></div></div>
 </div>
 </div>
 </section>
@@ -120,20 +115,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band">
 <div class="wrap">
 <h2>The gap with Manhattan changes through the day</h2>
-<p style="margin:0 0 14px;color:var(--mute)">Choose a borough. Bars to the right mean a longer wait than Manhattan at that time; to the left, shorter.</p>
+<p class="sub" style="margin-bottom:14px">Choose a borough. Bars to the right mean a longer wait than Manhattan at that time; to the left, shorter.</p>
 <div class="pills" id="pick-g" role="group" aria-label="Borough to compare" style="margin-bottom:8px"></div>
-<div class="card" style="max-width:820px"><div id="gap"></div><div class="note" id="gap-note"></div></div>
+<div class="gapbox"><div id="gap"></div><div class="note" id="gap-note"></div></div>
 </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band">
 <div class="wrap">
 <h2>So what?</h2>
 <div class="do">
-<div class="card" style="background:var(--ice);color:var(--navy)"><h3>If you’re a rider</h3><p style="color:var(--navy)">Midday is the quickest time to get a car in every borough. Heading out of Staten Island late at night? Request a few minutes early.</p></div>
-<div class="card dark"><h3>If you run the service</h3><p>Late-night trips outside Manhattan — especially Staten Island — are where having more drivers nearby could cut waits the most.</p></div>
+<div><h3>If you’re a rider</h3><p>Midday is the quickest time to get a car in every borough. Heading out of Staten Island late at night? Request a few minutes early.</p></div>
+<div><h3>If you run the service</h3><p>Late-night trips outside Manhattan — especially Staten Island — are where having more drivers nearby could cut waits the most.</p></div>
 </div>
-<div class="keep"><b>Keep in mind:</b> the differences are a few minutes, and they come from one month of trips. They show <i>where and when</i> waits are longer, not <i>why</i> — traffic, demand and how many drivers are nearby could all play a part.</div>
+<p class="keep"><b style="color:var(--ink)">Keep in mind:</b> the differences are a few minutes, and they come from one month of trips. They show <i>where and when</i> waits are longer, not <i>why</i> — traffic, demand and how many drivers are nearby could all play a part.</p>
 </div>
 </section>
 
@@ -149,10 +144,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const B=['Staten Island','Queens','Bronx','Brooklyn','Manhattan'];
 const T=[['Overnight','12–6am'],['Morning rush','6–10am'],['Midday','10am–4pm'],['Evening rush','4–8pm'],['Night','8pm–12am']];
 const W={'Staten Island':[7.71,5.52,5.22,5.25,6.35],'Queens':[5.28,4.60,4.43,4.58,5.80],'Bronx':[5.11,4.68,4.38,4.53,4.90],'Brooklyn':[5.22,5.10,4.23,4.34,4.39],'Manhattan':[4.81,4.41,3.90,4.66,4.77]};
-const WHERE=[['Staten Island',1.28,'#2B2F45','+1.3'],['Queens',0.41,'#3E9AB5','+0.4'],['Bronx',0.21,'#3E9AB5','+0.2'],['Brooklyn',0.08,'#8A979C','≈ same']];
-const WHEN=[['Overnight',0.84,'#2B2F45','+0.8'],['Night',0.74,'#2B2F45','+0.7'],['Morning rush',0.53,'#A9A6D6','+0.5'],['Evening rush',0.39,'#A9A6D6','+0.4']];
+const WHERE=[['Staten Island',1.28,'#3E9AB5','+1.3'],['Queens',0.41,'#3E9AB5','+0.4'],['Bronx',0.21,'#3E9AB5','+0.2'],['Brooklyn',0.08,'#8A979C','≈ same']];
+const WHEN=[['Overnight',0.84,'#3E9AB5','+0.8'],['Night',0.74,'#3E9AB5','+0.7'],['Morning rush',0.53,'#3E9AB5','+0.5'],['Evening rush',0.39,'#3E9AB5','+0.4']];
 const all=Object.values(W).flat().sort((a,b)=>a-b);
-const shade=v=>v>=7?['#2B2F45','#fff']:v>=5.5?['#3E9AB5','#fff']:v>=5?['#9CCBD9','#2B2F45']:v>=4.5?['#CFE5EB','#2B2F45']:v>4?['#F3F8FA','#2B2F45']:['#ffffff','#2B2F45'];
+const shade=v=>v>=7?['#2E7F97','#fff']:v>=5.5?['#5FAEC4','#10262e']:v>=5?['#9CCBD9','#10262e']:v>=4.5?['#CFE5EB','#10262e']:['#EEF5F7','#10262e'];
 const f1=v=>v.toFixed(1);
 let st={b:0,t:0,g:0};
 try{const s=JSON.parse(localStorage.getItem('nycwait')||'null');if(s&&s.b>=0&&s.b<5&&s.t>=0&&s.t<5)st={b:s.b,t:s.t,g:s.g>=0&&s.g<4?s.g:0}}catch(e){}
@@ -163,13 +158,13 @@ const pills=(el,items,key)=>{el.innerHTML=items.map((x,i)=>`<button class="pill"
 pills($('pick-b'),B,'b');
 pills($('pick-t'),T.map(t=>`${t[0]}<small>${t[1]}</small>`),'t');
 pills($('pick-g'),B.slice(0,4),'g');
-$('pick-g').querySelectorAll('.pill').forEach(p=>{p.style.color='var(--ink)';p.style.borderColor='var(--line)'});
+
 
 $('grid').innerHTML='<div></div>'+T.map(t=>`<div class="gh">${t[0]}<small>${t[1]}</small></div>`).join('')+
-  B.map((b,bi)=>`<div class="rl">${b}</div>`+W[b].map((v,ti)=>{const [bg,fg]=shade(v);return `<button class="cell" type="button" data-b="${bi}" data-t="${ti}" aria-pressed="false" aria-label="${b}, ${T[ti][0]}: ${f1(v)} minutes" style="background:${bg};color:${fg};${bg==='#ffffff'?'box-shadow:inset 0 0 0 2px #3E9AB5':''}">${f1(v)}</button>`}).join('')).join('');
+  B.map((b,bi)=>`<div class="rl">${b}</div>`+W[b].map((v,ti)=>{const [bg,fg]=shade(v);return `<button class="cell" type="button" data-b="${bi}" data-t="${ti}" aria-pressed="false" aria-label="${b}, ${T[ti][0]}: ${f1(v)} minutes" style="background:${bg};color:${fg};">${f1(v)}</button>`}).join('')).join('');
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;st.b=+c.dataset.b;st.t=+c.dataset.t;render();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 
-const hbars=(rows)=>rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${r[1]/1.28*100}%;background:${r[2]}"></div></div><span class="v num">${r[3]}</span></div>`).join('');
+const hbars=(rows)=>rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="tr" style="background:transparent"><div class="fl" style="width:${r[1]/1.28*100}%;background:${r[2]}"></div></div><span class="v">${r[3]}</span></div>`).join('');
 $('where').innerHTML=hbars(WHERE);
 $('when').innerHTML=hbars(WHEN);
 
@@ -186,8 +181,8 @@ function render(){
   else verdict='About typical for NYC.';
   $('tk-verdict').textContent=verdict;
   const mx=8;
-  const row=(n,val,col)=>`<span>${n}</span><div class="tr"><div class="fl" style="width:${val/mx*100}%;background:${col}"></div></div><span class="v num">${f1(val)} min</span>`;
-  $('tk-cmp').innerHTML=row('Your pick',v,'#3E9AB5')+(b==='Manhattan'?'':row('Manhattan',m,'#A9A6D6'))+row('Quickest',3.9,'#CFE5EB');
+  const row=(n,val,col)=>`<span>${n}</span><div class="tr"><div class="fl" style="width:${val/mx*100}%;background:${col}"></div></div><span class="v">${f1(val)} min</span>`;
+  $('tk-cmp').innerHTML=row('This pick',v,'#3E9AB5')+(b==='Manhattan'?'':row('Manhattan',m,'#8A979C'))+row('Quickest',3.9,'#C3CCD0');
   let tip;
   if(b==='Manhattan')tip=`Manhattan is the quickest borough at most times of day.`;
   else if(Math.abs(d)<0.15)tip=`About the same as Manhattan at this time.`;
@@ -199,11 +194,11 @@ function render(){
   $('tk-tip').innerHTML=tip;
   $('pick-b').querySelectorAll('.pill').forEach((p,i)=>p.setAttribute('aria-pressed',i===st.b));
   $('pick-t').querySelectorAll('.pill').forEach((p,i)=>p.setAttribute('aria-pressed',i===st.t));
-  $('pick-g').querySelectorAll('.pill').forEach((p,i)=>{const on=i===st.g;p.setAttribute('aria-pressed',on);p.style.color=on?'#2B2F45':'var(--ink)';p.style.borderColor=on?'#CFE5EB':'var(--line)'});
+  $('pick-g').querySelectorAll('.pill').forEach((p,i)=>p.setAttribute('aria-pressed',i===st.g));
   document.querySelectorAll('.cell').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.b===st.b&&+c.dataset.t===ti));
   const g=B[st.g],ds=T.map((t,i)=>W[g][i]-W.Manhattan[i]),S=3;
-  $('gap').innerHTML=T.map((t,i)=>{const x=ds[i],w=Math.abs(x)/S*50,l=x>=0?50:50-w,col=x>=0.15?'#2B2F45':x<=-0.15?'#A9A6D6':'#8A979C';
-    return `<div class="div"><span>${t[0]}</span><div class="axis"><b style="left:${l}%;width:${Math.max(w,0.8)}%;background:${col}"></b></div><span class="v num">${x>=0?'+':'−'}${f1(Math.abs(x))} min</span></div>`}).join('');
+  $('gap').innerHTML=T.map((t,i)=>{const x=ds[i],w=Math.abs(x)/S*50,l=x>=0?50:50-w,col=x>=0.15?'#3E9AB5':'#8A979C';
+    return `<div class="div"><span>${t[0]}</span><div class="axis"><b style="left:${l}%;width:${Math.max(w,0.8)}%;background:${col}"></b></div><span class="v">${x>=0?'+':'−'}${f1(Math.abs(x))} min</span></div>`}).join('');
   const hi=ds.indexOf(Math.max(...ds));
   $('gap-note').textContent=`${g}’s biggest gap with Manhattan is ${T[hi][0].toLowerCase()} (${ds[hi]>=0?'+':'−'}${f1(Math.abs(ds[hi]))} min). Simple differences in averages.`;
   try{localStorage.setItem('nycwait',JSON.stringify(st))}catch(e){}
